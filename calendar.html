@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>프로젝트 캘린더</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/calendar.css">
+
+</head>
+<body>
+    <header class="site-header">
+      <!-- <a class="logo" href="https://itcencts.com/" target="_blank" rel="noopener noreferrer" aria-label="ITCEN CTS 홈페이지 새 탭으로 열기"> -->
+      <a class="logo" href="./index.html">
+      <img class="logo_img" src="./imgs/ITCEN_main_logo.png" alt="ITCEN CTS 로고">
+    </a>
+    <h1 class="site-title">PM 통합관리 포탈</h1>
+    <div class="menu-icon" id="hamburger" aria-label="메뉴 열기" role="button" tabindex="0">
+     <button class="menu-icon" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+     </button>
+    </div>
+    <div id="sidePanel" class="side-panel" aria-hidden="true" role="complementary" aria-label="사이드 메뉴">
+    <button id="closePanelBtn" class="close-btn" aria-label="사이드바 닫기">&times;</button>
+    <!-- ✨ 탭 대신 이동 메뉴 -->
+    <nav class="panel-nav" aria-label="빠른 이동">
+      <a class="panel-link" href="./index.html">홈</a>
+      <a class="panel-link" href="./pmRegister.html">PM 등록</a>
+      <a class="panel-link" href="./planned.html">프로젝트 등록</a>
+      <a class="panel-link" href="./planned.html">진행예정 프로젝트 보기</a>
+      <a class="panel-link" href="./calendar.html">캘린더 보기</a>
+    </nav>
+  </div>
+  </header>
+  <main class="page">
+    <section id="calendarView" class="calendar-section" aria-label="프로젝트 캘린더">
+      <div class="calendar-toolbar">
+        <div class="left-controls">
+          <span>📅</span>
+          <h1> 프로젝트 캘린더</h1>
+        </div>
+        <div class="calendar-controls">
+          <button id="calPrevBtn" aria-label="이전 달">◀</button>
+          <input id="calMonthInput" type="month" aria-label="기간 검색" />
+          <button id="calNextBtn" aria-label="다음 달">▶</button>
+          <select id="calStateFilter" aria-label="상태 필터">
+            <option value="all">전체</option>
+            <option value="active">투입중</option>
+            <option value="pending">투입대기</option>
+            <option value="done">완료</option>
+          </select>
+        </div>
+        <!-- PM상태 범례 -->
+        <div class="right-controls">
+        <ul class="legend" aria-label="상태 범례">
+          <li class="legend-item">
+            <span class="legend-pill status-wait">투입대기</span>
+            <span class="legend-text">프로젝트 미배정</span>
+          </li>
+          <li class="legend-item">
+            <span class="legend-pill status-active">투입중</span>
+            <span class="legend-text">프로젝트 진행중</span>
+          </li>
+          <li class="legend-item">
+            <span class="legend-pill status-nearend">종료예정</span>
+            <span class="legend-text">프로젝트 종료 일주일 전</span>
+          </li>
+           <li class="legend-item">
+            <span class="legend-pill status-finished">종료</span>
+            <span class="legend-text">프로젝트 종료</span>
+          </li>
+        </ul>
+        </div>
+      </div>
+
+      <!-- ✅ 달력: 헤더와 바디를 분리해 ‘7열 그리드’ 고정 -->
+      <div class="calendar-grid">
+        <div class="calendar-head">
+          <div class="cal-weekday">SUN</div>
+          <div class="cal-weekday">MON</div>
+          <div class="cal-weekday">TUE</div>
+          <div class="cal-weekday">WED</div>
+          <div class="cal-weekday">THU</div>
+          <div class="cal-weekday">FRI</div>
+          <div class="cal-weekday">SAT</div>
+        </div>
+        <div id="calBody" class="calendar-body"><!-- JS가 35~42칸 채웁니다 --></div>
+      </div>
+    </section>
+  </main>
+   <script src="./js/common.js"></script>
+  <script src="./js/calendar.js"></script>
+  </body>
+</html>
